@@ -19,8 +19,11 @@ def get_successful_students(students_list, passing_score=60):
             if c == len(students_list[i]["scores"]):
                 students_passed.append(students_list[i])
                 c = 0
+    new_dict = {students_passed[i]["name"]: (sum(students_passed[i]["scores"].values()) / len(students_passed[i]["scores"].values())) for i in range(len(students_passed))}
 
-print(sum(students_math_results[0]["scores"].values()))
+    return new_dict
+
+print(get_successful_students(students_math_results))
 
 
 
