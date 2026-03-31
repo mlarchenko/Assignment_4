@@ -5,3 +5,5 @@ def evaluate_polynomial(poly_dict, x):
         p_x += v*pow(x, k)
 
     return p_x
+
+print(evaluate_polynomial(my_poly, 1))
