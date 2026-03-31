@@ -20,7 +20,7 @@ def get_successful_students(students_list, passing_score=60):
                 students_passed.append(students_list[i])
                 c = 0
 
-    return students_passed
+print(sum(students_math_results[0]["scores"].values()))
 
-print(get_successful_students(students_math_results))
+
 
