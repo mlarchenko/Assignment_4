@@ -10,3 +10,14 @@ students_math_results = [
 ]
 
 def get_successful_students(students_list, passing_score=60):
+
+    students_passed = []
+    for i in range(len(students_list)):
+        c = 0
+        for v in students_list[i]["scores"].values():
+            if v >= 60: c += 1
+            if c == len(students_list[i]["scores"]):
+                students_passed.append(students_list[i])
+                c = 0
+
+print(len(students_math_results[0]["scores"]))
