@@ -6,4 +6,5 @@ def evaluate_polynomial(poly_dict, x):
 
     return p_x
 
-print(evaluate_polynomial(my_poly, 1))
+print(evaluate_polynomial(my_poly, 2))
+print(evaluate_polynomial(my_poly, -1.5))
