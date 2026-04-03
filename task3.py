@@ -14,3 +14,11 @@ experiments_data = [
 ]
 
 def analyze_methods(data):
+    euler_error = 0
+    for d in range(len(data)):
+        if data[d]["method"] == "Euler":
+            euler_error = data[d]["error"]
+            if data[d]["error"] > euler_error:
+                euler_error = data[d]["error"]
+    return euler_error
+print(analyze_methods(experiments_data))
