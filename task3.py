@@ -13,12 +13,16 @@ experiments_data = [
 "time_ms": 2.1}
 ]
 
-def analyze_methods(data):
-    euler_error = 0
+def max_error(data, name):
+    max_er = 0
     for d in range(len(data)):
-        if data[d]["method"] == "Euler":
-            euler_error = data[d]["error"]
-            if data[d]["error"] > euler_error:
-                euler_error = data[d]["error"]
-    return euler_error
-print(analyze_methods(experiments_data))
+        if data[d]["method"] == name:
+            max_er = data[d]["error"]
+            if data[d]["error"] > max_er:
+                max_er = data[d]["error"]
+    return max_er
+
+print(max_error(experiments_data, "Euler"))
+
+#def analyze_methods(data):
+
