@@ -31,6 +31,16 @@ def iters(data, name):
         if data[d]["method"] == name:
             tot_iters += 1
     return tot_iters
-# def analyze_methods(data):
-print(iters(experiments_data, "Euler"))
+def analyze_methods(data):
+    set_of_names = {data[d]["method"] for d in range(len(data))}
+    dict_final = {name: {"max_error": max_error(data, name),
+                   "total_time_ms": total_time_ms(data, name),
+                   "iterations_count": iters(data, name)} for name in set_of_names }
+    return dict_final
 
+dictionary = analyze_methods(experiments_data)
+for k in dictionary.keys():
+    print(f"Метод: {k}\n"
+          f"Максимальна похибка: {dictionary[k]["max_error"]}\n"
+          f"Загальний час: {dictionary[k]["total_time_ms"]}\n"
+          f"Кількість ітерацій: {dictionary[k]["iterations_count"]}")
