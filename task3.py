@@ -19,8 +19,12 @@ def max_error(data, name):
         if data[d]["method"] == name:
             er_list.append(data[d]["error"])
     return max(er_list)
-print(max_error(experiments_data, "Runge-Kutta"))
-#def total_time_ms(data, name):
-
+def total_time_ms(data, name):
+    tot = 0
+    for d in range(len(data)):
+        if data[d]["method"] == name:
+            tot += data[d]["time_ms"]
+    return tot
+print(total_time_ms(experiments_data, "Euler"))
 # def analyze_methods(data):
 
