@@ -25,6 +25,12 @@ def total_time_ms(data, name):
         if data[d]["method"] == name:
             tot += data[d]["time_ms"]
     return tot
-print(total_time_ms(experiments_data, "Euler"))
+def iters(data, name):
+    tot_iters = 0
+    for d in range(len(data)):
+        if data[d]["method"] == name:
+            tot_iters += 1
+    return tot_iters
 # def analyze_methods(data):
+print(iters(experiments_data, "Euler"))
 
